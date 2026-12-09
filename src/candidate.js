@@ -22,7 +22,7 @@ router.get('/', (req, res) => {
         <label>Access code <input name="code" required autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em"></label>
         <button class="btn primary">Continue</button>
       </form>
-      <p class="muted small"><a href="/admin/login">Admin login →</a></p>
+      <p class="muted small"><a href="/admin/login">Admin login</a></p>
     </div>`,
   }));
 });
@@ -55,106 +55,119 @@ async function loadCandidate(req, res, next) {
 router.get('/test', loadCandidate, async (req, res) => {
   const { candidate: c, test: t } = req;
   const questions = await core.getQuestions(t.id);
-  const page = (body) => res.send(layout({ title: t.title, nav: NAV, body, flash: req.query.msg }));
+  const page = (body) => res.send(layout({ title: t.title, nav: NAV, body, flash: req.query.msg, bodyClass: 'cand' }));
 
   if (c.status === 'submitted') {
-    return page(`<div class="card narrow center">
-      <h1>Thank you, ${esc(c.name)}</h1>
-      <p>Your answers for <strong>${esc(t.title)}</strong> have been submitted.</p>
-      <p class="muted">You can close this window now.</p>
-    </div>`);
+    const answered = Object.keys(await core.getResponses(c.id)).length;
+    return page(`<section class="sheet narrow done">
+      <div class="done-mark" aria-hidden="true"></div>
+      <h1>Your answers have been submitted</h1>
+      <p>Thank you, ${esc(c.name)}. You answered ${answered} of ${questions.length} questions in <strong>${esc(t.title)}</strong>.</p>
+      <p class="muted">The hiring team will review your test and contact you. You can close this window now.</p>
+    </section>`);
   }
 
   if (c.status === 'not_started') {
-    return page(`<div class="card narrow">
+    return page(`<section class="sheet narrow cover">
+      <p class="muted">Welcome, ${esc(c.name)}</p>
       <h1>${esc(t.title)}</h1>
-      <p>Welcome, <strong>${esc(c.name)}</strong>.</p>
-      <ul class="facts"><li><strong>${questions.length}</strong> multiple-choice questions</li><li><strong>${t.duration_min}</strong> minutes</li></ul>
-      ${t.description ? `<p class="pre">${esc(t.description)}</p>` : ''}
-      <p class="muted small">The timer starts when you click Start and keeps running even if you close the page. Your answers are saved as you go.</p>
-      ${questions.length ? `<form method="post" action="/test/start"><button class="btn primary big">Start test</button></form>` : '<p class="flash warn">This test has no questions yet. Please contact the administrator.</p>'}
-    </div>`);
+      <dl class="cover-facts">
+        <div><dt>Questions</dt><dd>${questions.length}</dd></div>
+        <div><dt>Time allowed</dt><dd>${t.duration_min} min</dd></div>
+        <div><dt>Marks</dt><dd>1 per question</dd></div>
+      </dl>
+      <h2>Before you start</h2>
+      <ul class="rules">
+        ${t.description ? `<li class="pre">${esc(t.description)}</li>` : ''}
+        <li>Each question has one best answer. Pick it by clicking the option or pressing A, B, C or D.</li>
+        <li>Use <b>Previous</b> and <b>Save &amp; next</b>, or the numbered grid, to move between questions. You can change an answer any time before you submit.</li>
+        <li>Use <b>Mark for review</b> to flag a question you want to come back to.</li>
+        <li>The timer starts when you click Start test and keeps running if you close the page. Your answers are saved as you go, and the test submits itself when time runs out.</li>
+      </ul>
+      ${questions.length ? `<form method="post" action="/test/start" class="start">
+          <label class="agree"><input type="checkbox" required> I have read the instructions</label>
+          <button class="btn primary big">Start test</button>
+        </form>`
+        : '<p class="flash warn">This test has no questions yet. Contact the person who sent you the access code.</p>'}
+    </section>`);
   }
 
-  // In progress
+  // In progress: one question at a time, with a question grid to jump around.
   const resp = await core.getResponses(c.id);
-  const remainingMs = core.deadlineOf(c, t) - Date.now();
-  let lastSection = null;
-  const items = questions.map((q, i) => {
-    const sec = q.section && q.section !== lastSection ? `<h3 class="section">${esc(q.section)}</h3>` : '';
-    lastSection = q.section;
-    return `${sec}<fieldset class="q card" data-qid="${q.id}">
-      <legend><span class="qnum">Q${i + 1}</span></legend>
-      <p class="qtext">${esc(q.text)}</p>
-      ${q.options.map((o, k) => o ? `<label class="answer"><input type="radio" name="q${q.id}" value="${LETTERS[k]}" ${resp[q.id] === LETTERS[k] ? 'checked' : ''}><span><b>${LETTERS[k]}.</b> ${esc(o)}</span></label>` : '').join('')}
-    </fieldset>`;
-  }).join('');
+  const remainingMs = Math.max(0, core.deadlineOf(c, t) - Date.now());
+  const total = questions.length;
+
+  const items = questions.map((q, i) => `
+    <fieldset class="question" id="q-${i + 1}" data-index="${i}" data-qid="${q.id}">
+      <legend class="q-meta">
+        <span class="q-count">Question ${i + 1} of ${total}</span>
+        ${q.section ? `<span class="q-section">${esc(q.section)}</span>` : ''}
+      </legend>
+      <p class="q-text">${esc(q.text)}</p>
+      <div class="options">
+        ${q.options.map((o, k) => o ? `<label class="option">
+          <input type="radio" name="q${q.id}" value="${LETTERS[k]}" ${resp[q.id] === LETTERS[k] ? 'checked' : ''}>
+          <span class="bubble" aria-hidden="true">${LETTERS[k]}</span>
+          <span class="option-text">${esc(o)}</span>
+        </label>` : '').join('')}
+      </div>
+    </fieldset>`).join('');
+
+  const grid = questions.map((q, i) => `<a class="cell${resp[q.id] ? ' answered' : ''}" href="#q-${i + 1}" data-index="${i}" aria-label="Question ${i + 1}">${i + 1}</a>`).join('');
 
   res.send(layout({
     title: t.title,
-    nav: NAV,
-    bodyClass: 'taking',
+    bare: true,
+    bodyClass: 'exam',
     body: `
-    <div class="testbar">
-      <strong>${esc(t.title)}</strong>
-      <span id="progress"></span>
-      <span id="save" class="muted small"></span>
-      <span id="timer" class="timer"></span>
-    </div>
-    <form id="testform" method="post" action="/test/submit">
-      ${items}
-      <div class="card center"><button class="btn primary big" id="submitbtn">Submit test</button></div>
+    <header class="exam-head">
+      <div class="exam-title">
+        <strong>${esc(t.title)}</strong>
+        <span>${esc(c.name)}</span>
+      </div>
+      <div class="exam-timer" id="timer" role="timer" aria-live="off" title="Time left">--:--</div>
+    </header>
+
+    <form id="exam" class="exam-body" method="post" action="/test/submit"
+          data-remaining="${remainingMs}" data-total="${total}" data-key="exam-${c.id}">
+      <section class="paper" aria-label="Question">
+        ${items}
+        <nav class="q-nav">
+          <button type="button" class="btn" id="prev">Previous</button>
+          <button type="button" class="btn review" id="review" aria-pressed="false">Mark for review</button>
+          <button type="button" class="btn" id="clear">Clear answer</button>
+          <button type="button" class="btn primary next" id="next">Save &amp; next</button>
+        </nav>
+      </section>
+
+      <aside class="palette" aria-label="Question grid">
+        <div class="palette-head">
+          <strong id="answered-count">0 of ${total} answered</strong>
+          <span id="save" class="save-state" aria-live="polite"></span>
+        </div>
+        <div class="grid">${grid}</div>
+        <ul class="legend">
+          <li><span class="cell answered"></span>Answered</li>
+          <li><span class="cell"></span>Not answered</li>
+          <li><span class="cell marked"></span>Marked for review</li>
+          <li><span class="cell current"></span>Current question</li>
+        </ul>
+        <button type="button" class="btn primary block js-only" id="finish">Submit test</button>
+        <noscript><button class="btn primary block">Submit test</button></noscript>
+      </aside>
+
+      <dialog id="confirm" class="confirm">
+        <h2>Submit your test?</h2>
+        <p id="confirm-summary"></p>
+        <p class="muted">After you submit, you can't change your answers.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn" id="cancel-submit">Back to the test</button>
+          <button type="submit" class="btn primary">Submit test</button>
+        </div>
+      </dialog>
     </form>
-    <script>
-    (function () {
-      var deadline = Date.now() + ${Math.max(0, remainingMs)};
-      var total = ${questions.length};
-      var form = document.getElementById('testform');
-      var timer = document.getElementById('timer');
-      var saveEl = document.getElementById('save');
-      var submitting = false;
-
-      function answered() { return form.querySelectorAll('input[type=radio]:checked').length; }
-      function progress() { document.getElementById('progress').textContent = answered() + ' / ' + total + ' answered'; }
-      progress();
-
-      form.addEventListener('change', function (e) {
-        if (e.target.type !== 'radio') return;
-        progress();
-        saveEl.textContent = 'Saving…';
-        fetch('/test/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ questionId: Number(e.target.closest('[data-qid]').dataset.qid), answer: e.target.value }) })
-          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-          .then(function (x) {
-            if (x.ok) { saveEl.textContent = 'All answers saved'; return; }
-            if (x.j.closed) { location.href = '/test'; return; }
-            saveEl.textContent = x.j.error || 'Not saved — check your connection';
-          })
-          .catch(function () { saveEl.textContent = 'Not saved — check your connection'; });
-      });
-
-      form.addEventListener('submit', function (e) {
-        if (submitting) return;
-        var left = total - answered();
-        var msg = left ? 'You have ' + left + ' unanswered question(s). Submit anyway?' : 'Submit your answers? You cannot change them afterwards.';
-        if (!confirm(msg)) e.preventDefault(); else submitting = true;
-      });
-
-      function tick() {
-        var ms = deadline - Date.now();
-        if (ms <= 0) {
-          timer.textContent = '0:00';
-          if (!submitting) { submitting = true; form.submit(); }
-          return;
-        }
-        var s = Math.ceil(ms / 1000);
-        timer.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' left';
-        timer.classList.toggle('low', s <= 300);
-        setTimeout(tick, 250);
-      }
-      tick();
-    })();
-    </script>`,
+    <div class="timeup" id="timeup" hidden><div class="sheet narrow"><h2>Time is up</h2><p>Submitting your answers…</p></div></div>`,
+    scripts: '<script src="/exam.js" defer></script>',
   }));
 });
 
@@ -171,6 +184,10 @@ router.post('/test/answer', loadCandidate, async (req, res) => {
   const qid = Number(req.body?.questionId) || 0;
   const answer = String(req.body?.answer || '');
   const q = await db.get('SELECT * FROM questions WHERE id = ? AND test_id = ?', [qid, c.test_id]);
+  if (q && answer === '') { // "Clear answer"
+    await db.run('DELETE FROM responses WHERE candidate_id = ? AND question_id = ?', [c.id, q.id]);
+    return res.json({ ok: true });
+  }
   if (!q || !LETTERS.includes(answer) || !JSON.parse(q.options)[LETTERS.indexOf(answer)]) return res.status(400).json({ error: 'Invalid answer.' });
   await db.run(UPSERT_RESPONSE, [c.id, q.id, answer, Date.now()]);
   res.json({ ok: true });
