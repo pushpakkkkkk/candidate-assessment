@@ -5,7 +5,12 @@
 //   onto several lines
 //   IQ | EQ | Situational | Behavioural   (optional category tag)
 //   A. option   B. option   C. option   D. option   (options may wrap)
-// pdf-parse is loaded lazily: it is large and only needed for uploads.
+import { createRequire } from 'node:module';
+import DOMMatrixPolyfill from '@thednp/dommatrix';
+
+// pdf-parse is loaded lazily (it is large and only needed for uploads), and as its CommonJS build:
+// that build carries its own copy of pdf.js and the worker file, so it needs no other packages.
+const loadPdfParse = () => createRequire(import.meta.url)('pdf-parse');
 
 const CATEGORIES = ['IQ', 'EQ', 'Situational', 'Behavioural', 'Behavioral'];
 const NOISE = [
@@ -17,8 +22,8 @@ const NOISE = [
 
 async function pdfToText(buffer) {
   // pdf.js needs DOMMatrix, which Node lacks; a pure-JS polyfill avoids shipping a native canvas module.
-  globalThis.DOMMatrix ??= require('@thednp/dommatrix');
-  const { PDFParse } = require('pdf-parse');
+  globalThis.DOMMatrix ??= DOMMatrixPolyfill;
+  const { PDFParse } = loadPdfParse();
   const parser = new PDFParse({ data: buffer });
   try {
     const r = await parser.getText();
@@ -93,4 +98,4 @@ async function questionsFromPdf(buffer) {
   return parseQuestions(await pdfToText(buffer));
 }
 
-module.exports = { questionsFromPdf, parseQuestions, pdfToText };
+export { questionsFromPdf, parseQuestions, pdfToText };

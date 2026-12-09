@@ -1,6 +1,6 @@
 // Local server. On Netlify the same app runs as a function (netlify/functions/app.mjs).
-const app = require('./src/app');
-const { ready } = require('./src/db');
+import app from './src/app.js';
+import { ready } from './src/db.js';
 
 const PORT = process.env.PORT || 3000;
 ready().then(() => {

@@ -1,5 +1,5 @@
-const crypto = require('crypto');
-const { db } = require('./db');
+import crypto from 'node:crypto';
+import { db } from './db.js';
 
 const GRACE_MS = 15 * 1000; // allowance for network lag at the deadline
 const SESSION_MS = 12 * 60 * 60 * 1000;
@@ -114,7 +114,7 @@ function scoreCandidate(questions, responses = {}) {
   return { score, total, answered, percent: total ? Math.round((score / total) * 100) : 0, byCategory };
 }
 
-module.exports = {
+export {
   startSession, endSession, sessionMiddleware, newAccessCode,
   deadlineOf, expireIfNeeded, expireAllForTest, getQuestions, getResponses, getResponsesForTest, scoreCandidate, GRACE_MS,
 };

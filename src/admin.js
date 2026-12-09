@@ -1,10 +1,10 @@
-const express = require('express');
-const multer = require('multer');
-const { db, hashPassword, verifyPassword } = require('./db');
-const { esc, layout, fmtDate, fmtDuration, statusBadge, LETTERS } = require('./html');
-const core = require('./core');
-const { questionsFromPdf } = require('./pdfQuestions');
-const QUESTION_SETS = require('../question-sets');
+import express from 'express';
+import multer from 'multer';
+import { db, hashPassword, verifyPassword } from './db.js';
+import { esc, layout, fmtDate, fmtDuration, statusBadge, LETTERS } from './html.js';
+import * as core from './core.js';
+import { questionsFromPdf } from './pdfQuestions.js';
+import QUESTION_SETS from '../question-sets/index.js';
 
 const router = express.Router();
 const upload = multer({
@@ -526,4 +526,4 @@ router.get('/tests/:id/report.csv', loadTest, async (req, res) => {
   res.send(csv);
 });
 
-module.exports = router;
+export default router;

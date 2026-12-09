@@ -53,4 +53,4 @@ ${body}
 </html>`;
 }
 
-module.exports = { esc, layout, fmtDate, fmtDuration, statusBadge, LETTERS };
+export { esc, layout, fmtDate, fmtDuration, statusBadge, LETTERS };

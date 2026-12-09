@@ -1,14 +1,8 @@
-// Runs the whole site as one Netlify function. Static files in /public are served by the CDN first.
-import serverless from 'serverless-http';
-import { withLambda } from '@netlify/aws-lambda-compat';
-import app from '../../src/app.js';
+// Runs the whole site as one Netlify function; static files in /public are served by the CDN first.
+// The app itself is pre-bundled into dist/server.mjs by `npm run build` (build.mjs).
+import handler from '../../dist/server.mjs';
 
-// Use Netlify Database (Postgres) instead of the local SQLite file. Read when the first request arrives.
-process.env.DB_BACKEND = 'netlify';
-
-const handler = serverless(app, { binary: ['multipart/form-data', 'application/pdf'] });
-
-export default withLambda((event, context) => handler(event, context));
+export default handler;
 
 export const config = {
   path: '/*',

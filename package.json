@@ -4,9 +4,10 @@
   "description": "Simple online test site: admin creates tests, candidates take them",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node build.mjs"
   },
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@netlify/aws-lambda-compat": "^2.0.4",
     "@netlify/database": "^2.0.4",
@@ -16,5 +17,8 @@
     "pdf-parse": "^2.4.5",
     "serverless-http": "^4.0.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }

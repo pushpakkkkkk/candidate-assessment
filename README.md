@@ -7,7 +7,7 @@ A small website for running multiple-choice tests for candidates.
 
 ## Deploy on Netlify
 
-The site runs as one Netlify Function (`netlify/functions/app.mjs`) and stores data in **Netlify Database** (Postgres). The database is created automatically on the first deploy because `@netlify/database` is a dependency; the tables come from `netlify/database/migrations/`.
+The site runs as one Netlify Function (`netlify/functions/app.mjs`, built by `npm run build`) and stores data in **Netlify Database** (Postgres). The database is created automatically on the first deploy because `@netlify/database` is a dependency; the tables come from `netlify/database/migrations/`.
 
 1. In Netlify: **Add new project → Import an existing project → GitHub** and pick this repository. Leave the build settings as they are (they come from `netlify.toml`).
 2. **Before the first deploy**, set environment variables under *Project configuration → Environment variables*:
@@ -64,6 +64,7 @@ Questions without an answer are flagged so the admin can set them with one click
 ## Project layout
 
 - `src/app.js` — the Express app (shared by local server and Netlify function)
+- `functions-src/server.mjs` → `build.mjs` → `dist/server.mjs` — Netlify's build (`npm run build`) bundles the app and its packages into one file, which `netlify/functions/app.mjs` serves
 - `src/admin.js`, `src/candidate.js` — pages and actions
 - `src/db.js`, `src/schema.js` — database (Postgres on Netlify, SQLite locally)
 - `netlify/database/migrations/` — Postgres tables (keep in sync with `src/schema.js`)

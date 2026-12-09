@@ -1,7 +1,7 @@
-const express = require('express');
-const { db } = require('./db');
-const { esc, layout, LETTERS } = require('./html');
-const core = require('./core');
+import express from 'express';
+import { db } from './db.js';
+import { esc, layout, LETTERS } from './html.js';
+import * as core from './core.js';
 
 const router = express.Router();
 const UPSERT_RESPONSE = `INSERT INTO responses (candidate_id, question_id, answer, answered_at) VALUES (?, ?, ?, ?)
@@ -193,4 +193,4 @@ router.post('/test/submit', loadCandidate, async (req, res) => {
   res.redirect('/test');
 });
 
-module.exports = router;
+export default router;

@@ -2,10 +2,14 @@
 //   - Postgres via Netlify Database (on Netlify, or locally when DATABASE_URL is set)
 //   - SQLite file in ./data (local runs, no setup needed)
 // Queries are written with "?" placeholders and work on both.
-const path = require('path');
-const fs = require('fs');
-const crypto = require('crypto');
-const { PG_SCHEMA, SQLITE_SCHEMA } = require('./schema');
+import path from 'node:path';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { getDatabase } from '@netlify/database';
+import { PG_SCHEMA, SQLITE_SCHEMA } from './schema.js';
+
+const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 
 // Postgres returns BIGINT / COUNT(*) as strings; these columns are always numbers.
 const NUMERIC = new Set([
@@ -44,7 +48,6 @@ let backend; // { client, tx(fn) }
 async function createBackend() {
   const usePg = process.env.DB_BACKEND === 'netlify' || !!process.env.DATABASE_URL;
   if (usePg) {
-    const { getDatabase } = require('@netlify/database');
     const opts = process.env.DATABASE_URL ? { connectionString: process.env.DATABASE_URL } : undefined;
     const conn0 = getDatabase(opts);
     // In Netlify Functions ("serverless" driver) WebSocket pools don't survive between invocations,
@@ -82,8 +85,9 @@ async function createBackend() {
     };
   }
 
-  const { DatabaseSync } = require('node:sqlite');
-  const dir = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
+  // Loaded only for local runs; the Netlify function never needs it.
+  const { DatabaseSync } = await import('node:sqlite');
+  const dir = process.env.DATA_DIR || path.join(moduleDir, '..', 'data');
   fs.mkdirSync(dir, { recursive: true });
   const conn = new DatabaseSync(path.join(dir, 'assessment.db'));
   conn.exec(SQLITE_SCHEMA);
@@ -140,4 +144,4 @@ const db = {
   kind: () => backend?.kind,
 };
 
-module.exports = { db, ready, hashPassword, verifyPassword };
+export { db, ready, hashPassword, verifyPassword };
