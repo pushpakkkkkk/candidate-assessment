@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+  command = "echo 'No build step'"
+
+[functions]
+  # pdf-parse loads its pdf.js worker file at runtime, so ship the package whole.
+  external_node_modules = ["pdf-parse"]

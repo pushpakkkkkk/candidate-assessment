@@ -1,0 +1,342 @@
+{
+ "title": "Sales Coordinator — International Market",
+ "durationMin": 30,
+ "questions": [
+  {
+   "section": "Role Comprehension & Coordination",
+   "category": "IQ",
+   "text": "Which of the following best describes the PRIMARY responsibility of a Sales Coordinator in a manufacturing company?",
+   "options": [
+    "Closing sales deals and achieving monthly revenue targets",
+    "Managing order processing, internal coordination, and dealer support",
+    "Designing marketing campaigns and promotional materials",
+    "Overseeing production schedules and raw material procurement"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Role Comprehension & Coordination",
+   "category": "Situational",
+   "text": "It is 4:45 PM. A dealer urgently needs dispatch confirmation. Logistics is not responding and production says the order is ready but not yet handed over. What is the BEST immediate action?",
+   "options": [
+    "Tell the dealer to call back the next morning when the team is available",
+    "Inform the dealer you cannot help since logistics is unresponsive",
+    "Take ownership — follow up with both logistics and production simultaneously, and keep the dealer informed in parallel",
+    "Escalate straight to the MD and wait for instructions before contacting the dealer"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Role Comprehension & Coordination",
+   "category": "Behavioural",
+   "text": "When coordinating between two departments that are not cooperating, what is the most effective approach?",
+   "options": [
+    "Side with the department that holds more authority and relay their decision",
+    "Stay out of it entirely to avoid being caught in the middle",
+    "Take a neutral position, keep the shared goal in focus, and facilitate direct communication between both sides",
+    "Escalate to top management immediately without attempting resolution yourself"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Dealer Management & Order Support",
+   "category": "EQ",
+   "text": "An agitated dealer says you made him look bad in front of his customer and threatens to stop business. What should you do FIRST?",
+   "options": [
+    "Defend the company — explain that delays happen in manufacturing",
+    "Acknowledge his frustration, listen without interrupting, then address the issue calmly",
+    "Transfer the call to your manager without explanation",
+    "Immediately offer a discount on the next order to calm him down"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Dealer Management & Order Support",
+   "category": "Situational",
+   "text": "A long-term dealer has a moderate order and a new dealer has a large order, but production can only fulfil one this month. Before communicating with either dealer, what must you do first?",
+   "options": [
+    "Fulfil the new dealer's larger order to build a new relationship",
+    "Fulfil the long-term dealer's order automatically — loyalty comes first",
+    "Align with the sales manager on the prioritisation decision, then communicate transparently with both dealers",
+    "Ask both dealers to wait until next month without any explanation"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Dealer Management & Order Support",
+   "category": "Behavioural",
+   "text": "When managing a consistently difficult or demanding dealer over several months, which approach is most effective?",
+   "options": [
+    "Reduce contact frequency to lower friction",
+    "Maintain patience, seek to understand the root cause of their behaviour, and stay consistent in your responses",
+    "Reassign them to a different coordinator",
+    "Escalate every single interaction to your manager"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Dealer Management & Order Support",
+   "category": "IQ",
+   "text": "What is the most reliable way to ensure no dealer order is missed when managing 30+ dealers across multiple states?",
+   "options": [
+    "Rely on memory and respond only when dealers follow up",
+    "Maintain a centralised order tracker with milestone dates, overdue flags, and a proactive follow-up cadence",
+    "Ask each dealer to send you a daily update",
+    "Let the logistics team manage all order tracking independently"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Cross-Department Collaboration",
+   "category": "Situational",
+   "text": "A client urgently needs a technical clarification. You have contacted the technical team twice with no reply, and the sales manager is unreachable. What should you do?",
+   "options": [
+    "Tell the client there is no information available right now",
+    "Answer based on your best guess to save time",
+    "Set a firm internal follow-up deadline, try an alternate technical contact, and give the client a realistic response ETA",
+    "Wait until the sales manager is reachable before taking any action"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Cross-Department Collaboration",
+   "category": "IQ",
+   "text": "Collections has placed a dealer's account on hold, but the sales manager is pressuring you to process a new order for that dealer. What is the correct action?",
+   "options": [
+    "Process the order to keep the sales manager happy — collections can follow up later",
+    "Respect the hold, communicate clearly to both parties, and involve a senior authority to resolve the conflict formally",
+    "Process half the order as a middle-ground compromise",
+    "Ignore the sales manager's request without giving any explanation"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Cross-Department Collaboration",
+   "category": "EQ",
+   "text": "The hospitality team keeps missing your deadlines for a dealer event that is 5 days away. How should you handle this?",
+   "options": [
+    "Send a formal complaint to their department head immediately",
+    "Take over all event tasks yourself without informing anyone",
+    "Find out the reason for the delays, simplify your request where possible, and involve management only if the situation cannot be resolved directly",
+    "Cancel the event and reschedule to a later date"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Cross-Department Collaboration",
+   "category": "Situational",
+   "text": "Production informs you of a 10-day delay across 5 dealer orders. Before calling the dealers, what is the most important thing to prepare?",
+   "options": [
+    "A list of reasons to avoid taking responsibility for the delay",
+    "The cause of the delay, revised dispatch dates, and whether a partial shipment is possible",
+    "A discount offer for every affected dealer",
+    "A request asking dealers to contact the production team directly"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Working with the Sales Team",
+   "category": "Situational",
+   "text": "A field sales manager calls urgently from a client site asking you to prepare a commercial proposal — outside your normal scope — while the client is waiting. What do you do?",
+   "options": [
+    "Decline politely since this is outside your job description",
+    "Ask the manager to find someone else who handles proposals",
+    "Prioritise the client need, prepare what you can, clearly flag any missing details, and address the scope issue later",
+    "Prepare the proposal but formally bill the time to the sales manager's department"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Working with the Sales Team",
+   "category": "EQ",
+   "text": "A senior sales manager frequently bypasses processes and creates extra work for you. How do you manage this professionally over time?",
+   "options": [
+    "Complain to HR about the repeated behaviour",
+    "Refuse to act on any request that bypasses the process",
+    "Stay professional, raise it privately at the right moment, find a structured solution, and involve your supervisor only if the issue persists",
+    "Document everything and avoid all contact with that manager"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Working with the Sales Team",
+   "category": "Behavioural",
+   "text": "When you disagree with a sales team member on how a situation should be handled, what is the most professional course of action?",
+   "options": [
+    "Escalate immediately to your reporting manager.",
+    "Stay calm, focus on the process and outcome rather than personal opinion, and involve a third party only if genuinely needed",
+    "Give in to avoid any conflict, regardless of what you believe is right",
+    "Send a group email to the team explaining your position"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Working with the Sales Team",
+   "category": "IQ",
+   "text": "The sales team needs a monthly dealer performance summary covering orders booked, pending, dispatched, and outstanding payments. Which data sources are most relevant?",
+   "options": [
+    "Memory and verbal updates from the sales team",
+    "Only the collections team's payment reports",
+    "ERP or CRM system, order logs, logistics records, and outstanding payment data combined",
+    "Dealer self-reported figures sent by email"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Technical Query Handling",
+   "category": "Situational",
+   "text": "A dealer needs an answer to a technical query in 4 hours, but the technical team's SLA is 48 hours. You do not understand the query yourself. What is the best approach?",
+   "options": [
+    "Answer with your best guess to meet the 4-hour deadline",
+    "Tell the dealer it will take 48 hours — there is nothing you can do",
+    "Be honest about your limitation, escalate with full context, explore if anyone can respond faster, and keep the dealer updated throughout",
+    "Ask the dealer to contact the technical team directly"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Technical Query Handling",
+   "category": "IQ",
+   "text": "You notice the same technical questions repeatedly coming in from dealers. What is the most effective long-term solution?",
+   "options": [
+    "Continue forwarding each query to the technical team as it arrives",
+    "Ask dealers to stop sending technical questions to you",
+    "Collaborate with the technical team to build a reference guide or FAQ so common queries can be handled independently",
+    "Recommend that the company hire a dedicated technical coordinator"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Interpersonal Skills & Emotional Intelligence",
+   "category": "EQ",
+   "text": "In a single day you must deal with a frustrated dealer, a demanding sales manager, a slow production contact, and an anxious client. What does strong EQ look like in this situation?",
+   "options": [
+    "Use the same scripted response for everyone to save time",
+    "Prioritise the most senior person's needs and deprioritise everyone else",
+    "Adapt your tone and approach to each person's emotional state and urgency level while managing your own stress",
+    "Handle only the most urgent issue and reschedule all other interactions"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Interpersonal Skills & Emotional Intelligence",
+   "category": "EQ",
+   "text": "A colleague repeatedly takes credit for your work in front of management. What is the most mature and professional response?",
+   "options": [
+    "Publicly correct the record the next time it happens",
+    "Complain to management straight away about the colleague's behaviour",
+    "Address it directly and privately with the colleague first, document your contributions, and escalate only if the behaviour continues",
+    "Stop sharing your work with that colleague entirely"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Interpersonal Skills & Emotional Intelligence",
+   "category": "Behavioural",
+   "text": "You are under pressure from tight deadlines, missing information, and conflicting requests all at once. What is the most effective way to handle this?",
+   "options": [
+    "Work on everything simultaneously to demonstrate you can handle it all",
+    "Pause all tasks and wait for complete clarity before doing anything",
+    "Prioritise by business impact, communicate proactively about what will be delayed, and stay composed",
+    "Ask your manager to reassign half your tasks immediately"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Interpersonal Skills & Emotional Intelligence",
+   "category": "EQ",
+   "text": "How do you best build trust with a new dealer or a new cross-functional team member?",
+   "options": [
+    "Make generous early promises to signal your commitment",
+    "Deliver consistently on small commitments, follow through reliably, and show genuine interest in their needs",
+    "Share personal information early to build rapport quickly",
+    "Include them in as many meetings as possible in the first week"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Self-Management & Growth",
+   "category": "IQ",
+   "text": "You have 15+ pending tasks and no clear direction on priority from your manager. What is the best approach?",
+   "options": [
+    "Work through the list in the order the tasks were originally received",
+    "Complete the easiest tasks first to reduce the list size quickly",
+    "Assess each task by urgency and business impact, set your own priority order, and flag if you are overloaded",
+    "Ask your manager to rebuild your task list from scratch every single morning"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Self-Management & Growth",
+   "category": "Behavioural",
+   "text": "What does genuine initiative look like in a sales coordination role?",
+   "options": [
+    "Waiting to be asked before making any changes to existing processes",
+    "Independently identifying a recurring problem, proposing a solution, and implementing it with a measurable improvement",
+    "Suggesting ideas in team meetings but not following through on them",
+    "Copying best practices from other companies without adapting them to your context"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Self-Management & Growth",
+   "category": "EQ",
+   "text": "This role involves many repetitive coordination tasks — follow-ups, status updates, data entry. What best sustains motivation and quality over time?",
+   "options": [
+    "Taking frequent breaks to avoid fatigue from the repetition",
+    "Regularly requesting more interesting or varied tasks to stay engaged",
+    "Finding meaning in the outcomes your work enables, taking personal pride in accuracy, and holding yourself to self-set standards",
+    "Rotating tasks with other team members as frequently as possible"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Self-Management & Growth",
+   "category": "",
+   "text": "You identify a process issue causing delays in customer responses",
+   "options": [
+    "Ignore it as it is not your responsibility.",
+    "Complain to colleagues.",
+    "Inform your manager and suggest improvements.",
+    "Wait for someone else to identify it."
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Self-Management & Growth",
+   "category": "",
+   "text": "You are given a completely new assignment that you have never handled before.",
+   "options": [
+    "Refuse because it is unfamiliar.",
+    "Delay until someone teaches you.",
+    "Learn, seek guidance, and take ownership.",
+    "Request reassignment"
+   ],
+   "answer": "C"
+  },
+  {
+   "section": "Self-Management, Language & Global Readiness",
+   "category": "IQ",
+   "text": "You are managing clients in Europe, the Middle East, and Southeast Asia while handling India- time internal coordination. What is the most effective approach?",
+   "options": [
+    "Work only within India business hours and let international clients wait for responses",
+    "Use a time zone calendar, batch communications by region, schedule proactively, and set clear response- time expectations with each party",
+    "Hire a local assistant in each time zone to handle communication",
+    "Work around the clock to personally cover every time zone"
+   ],
+   "answer": "B"
+  },
+  {
+   "section": "Self-Management, Language & Global Readiness",
+   "category": "EQ",
+   "text": "In representing the company through international written communication, which dimension matters most beyond correct grammar?",
+   "options": [
+    "Using formal academic vocabulary to sound credible and knowledgeable",
+    "Tone, warmth, clarity, response time, and consistency — all of which together shape how the client perceives your company",
+    "Keeping every email as short as possible regardless of what the content requires",
+    "Using the exact same template for every client to ensure total uniformity"
+   ],
+   "answer": "B"
+  }
+ ]
+}
